@@ -140,8 +140,7 @@ def collect():
 
 # ----------------------------------------------------------------- svg helpers
 CSS = """
-.mono{font-family:'Segoe UI','Helvetica Neue',Roboto,Arial,sans-serif;font-weight:600;letter-spacing:1px}
-.hd{font-weight:700;letter-spacing:2.5px}
+.mono{font-family:'Courier New',Consolas,Menlo,monospace}
 .sans{font-family:'Segoe UI','Arial Black',Arial,sans-serif}
 .sweep{animation:sweep 6s linear infinite}
 @keyframes sweep{0%{transform:translateY(-80px)}100%{transform:translateY(var(--h))}}
@@ -171,8 +170,8 @@ def frame(W, H, title, right, body):
 <rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#grid)"/>
 <rect class="sweep" width="{W}" height="80" fill="url(#scan)"/>
 <circle class="blink" cx="34" cy="38" r="5" fill="#22C55E"/>
-<text class="mono hd" x="50" y="43" font-size="13" letter-spacing="4" fill="{RED}">// {esc(title)}</text>
-<text class="mono hd" x="{W-34}" y="43" font-size="12" letter-spacing="3" fill="#CBD5E1" text-anchor="end">{esc(right)}</text>
+<text class="mono" x="50" y="43" font-size="13" letter-spacing="4" fill="{RED}">// {esc(title)}</text>
+<text class="mono" x="{W-34}" y="43" font-size="12" letter-spacing="3" fill="#9CA3AF" text-anchor="end">{esc(right)}</text>
 <rect x="34" y="56" width="{W-68}" height="1" fill="#fff" fill-opacity=".12"/>
 {body}
 </g>
@@ -182,7 +181,7 @@ def frame(W, H, title, right, body):
 
 
 def stamp():
-    return dt.datetime.now(dt.timezone(dt.timedelta(hours=6))).strftime("%Y-%m-%d %H:%M BDT")
+        return dt.datetime.now(dt.timezone(dt.timedelta(hours=6))).strftime("%Y-%m-%d %H:%M BDT")
 
 
 # ----------------------------------------------------------------- card 1: service record
@@ -198,9 +197,9 @@ def service_svg(d):
     body = [
         f'<text class="sans rise" x="34" y="125" font-size="{fs}" font-weight="900" fill="#fff">{esc(name)}</text>',
         f'<text class="mono rise" x="34" y="156" font-size="16" letter-spacing="2" fill="{RED}" style="animation-delay:.1s">@{esc(USER)}</text>',
-        f'<text class="mono rise" x="34" y="196" font-size="12" letter-spacing="3" fill="#CBD5E1" style="animation-delay:.2s">CLASS</text>',
+        f'<text class="mono rise" x="34" y="196" font-size="12" letter-spacing="3" fill="#9CA3AF" style="animation-delay:.2s">CLASS</text>',
         '<text class="sans rise" x="34" y="222" font-size="18" font-weight="700" fill="#E5E7EB" style="animation-delay:.25s">Bug Hunter · API Builder</text>',
-        f'<text class="mono rise" x="34" y="262" font-size="12" letter-spacing="3" fill="#CBD5E1" style="animation-delay:.3s">FOLLOWING</text>',
+        f'<text class="mono rise" x="34" y="262" font-size="12" letter-spacing="3" fill="#9CA3AF" style="animation-delay:.3s">FOLLOWING</text>',
         f'<text class="sans rise" x="34" y="290" font-size="26" font-weight="800" fill="#fff" style="animation-delay:.35s">{d["following"]}</text>',
     ]
     tiles = [
@@ -218,7 +217,7 @@ def service_svg(d):
         body.append(f'''<g class="rise" style="animation-delay:{0.15 + i * 0.1:.2f}s">
 <rect x="{x}" y="{y}" width="{tw}" height="{th}" rx="8" fill="#fff" fill-opacity=".045" stroke="#fff" stroke-opacity=".12"/>
 <rect x="{x}" y="{y + 12}" width="4" height="{th - 24}" rx="2" fill="{col}"/>
-<text class="mono" x="{x + 20}" y="{y + 30}" font-size="11" letter-spacing="2" fill="#CBD5E1">{lab}</text>
+<text class="mono" x="{x + 20}" y="{y + 30}" font-size="11" letter-spacing="2" fill="#9CA3AF">{lab}</text>
 <text class="sans" x="{x + 20}" y="{y + 78}" font-size="46" font-weight="900" fill="#fff">{val}</text>
 <text class="mono" x="{x + 20}" y="{y + 102}" font-size="10" letter-spacing="1.5" fill="{col}">{esc(sub)}</text>
 </g>''')
@@ -231,7 +230,7 @@ def weapons_svg(d):
     W = 1000
     rowh, top = 50, 92
     H = top + len(langs) * rowh + 52
-    body = [f'<text class="mono" x="34" y="80" font-size="11" letter-spacing="2" fill="#A3ABB9">LANGUAGES BY CODE SIZE · PUBLIC REPOSITORIES</text>']
+    body = [f'<text class="mono" x="34" y="80" font-size="11" letter-spacing="2" fill="#6B7280">LANGUAGES BY CODE SIZE · PUBLIC REPOSITORIES</text>']
     tx0, tw = 270, 470
     for i, (lang, pct) in enumerate(langs):
         y = top + i * rowh
@@ -240,14 +239,14 @@ def weapons_svg(d):
         n = d["primary"].get(lang, 0)
         chip = f"{n} REPO{'S' if n != 1 else ''}" if n else "—"
         body.append(f'''<g class="rise" style="animation-delay:{i * 0.08:.2f}s">
-<text class="mono" x="34" y="{y + 20}" font-size="13" fill="#A3ABB9">{i + 1:02d}</text>
+<text class="mono" x="34" y="{y + 20}" font-size="13" fill="#6B7280">{i + 1:02d}</text>
 <text class="sans" x="70" y="{y + 22}" font-size="19" font-weight="700" fill="#fff">{esc(lang)}</text>
 <rect x="{tx0}" y="{y + 6}" width="{tw}" height="16" rx="8" fill="#fff" fill-opacity=".07"/>
 <rect class="grow" style="animation-delay:{0.2 + i * 0.12:.2f}s" x="{tx0}" y="{y + 6}" width="{w:.1f}" height="16" rx="8" fill="{col}"/>
 <text class="sans" x="{tx0 + tw + 82}" y="{y + 22}" font-size="19" font-weight="800" fill="{col}" text-anchor="end">{pct:.1f}%</text>
-<text class="mono" x="{W - 34}" y="{y + 21}" font-size="12" letter-spacing="2" fill="#CBD5E1" text-anchor="end">{chip}</text>
+<text class="mono" x="{W - 34}" y="{y + 21}" font-size="12" letter-spacing="2" fill="#9CA3AF" text-anchor="end">{chip}</text>
 </g>''')
-    body.append(f'<text class="mono" x="34" y="{H - 22}" font-size="10" letter-spacing="2" fill="#A3ABB9">UPDATED {stamp()} · "N REPOS" = REPOS WHERE THIS IS THE MAIN LANGUAGE</text>')
+    body.append(f'<text class="mono" x="34" y="{H - 22}" font-size="10" letter-spacing="2" fill="#6B7280">UPDATED {stamp()} · "N REPOS" = REPOS WHERE THIS IS THE MAIN LANGUAGE</text>')
     return frame(W, H, "WEAPON USAGE", "TOP LANGUAGES", "\n".join(body))
 
 
@@ -267,10 +266,10 @@ def battlelog_svg(d):
             m = c["date"].strftime("%b").upper()
             if m != seen and c["date"].day <= 14 or (seen is None):
                 if m != seen:
-                    body.append(f'<text class="mono" x="{x0 + c["col"] * step}" y="{y0 - 10}" font-size="10" letter-spacing="1.5" fill="#A3ABB9">{m}</text>')
+                    body.append(f'<text class="mono" x="{x0 + c["col"] * step}" y="{y0 - 10}" font-size="10" letter-spacing="1.5" fill="#6B7280">{m}</text>')
                     seen = m
     for r, lab in ((1, "MON"), (3, "WED"), (5, "FRI")):
-        body.append(f'<text class="mono" x="{x0 - 8}" y="{y0 + r * step + 10}" font-size="9" letter-spacing="1" fill="#A3ABB9" text-anchor="end">{lab}</text>')
+        body.append(f'<text class="mono" x="{x0 - 8}" y="{y0 + r * step + 10}" font-size="9" letter-spacing="1" fill="#6B7280" text-anchor="end">{lab}</text>')
     for c in cells:
         x, y = x0 + c["col"] * step, y0 + c["row"] * step
         n = c["count"]
@@ -287,15 +286,15 @@ def battlelog_svg(d):
              ("ACTIVE MONTHS", months, AMBER), ("MOST IN A DAY", best["count"] if best else 0, ORANGE)]
     for i, (lab, val, col) in enumerate(stats):
         x = 62 + i * 160
-        body.append(f'<text class="mono" x="{x}" y="{by}" font-size="10" letter-spacing="2" fill="#CBD5E1">{lab}</text>')
+        body.append(f'<text class="mono" x="{x}" y="{by}" font-size="10" letter-spacing="2" fill="#9CA3AF">{lab}</text>')
         body.append(f'<text class="sans" x="{x}" y="{by + 30}" font-size="28" font-weight="900" fill="{col}">{val}</text>')
     # legend
     lgx = W - 34 - 5 * 17 - 80
-    body.append(f'<text class="mono" x="{lgx}" y="{by + 28}" font-size="10" letter-spacing="2" fill="#A3ABB9" text-anchor="end">LESS</text>')
+    body.append(f'<text class="mono" x="{lgx}" y="{by + 28}" font-size="10" letter-spacing="2" fill="#6B7280" text-anchor="end">LESS</text>')
     for i, colr in enumerate(HEAT):
         body.append(f'<rect x="{lgx + 10 + i * 17}" y="{by + 17}" width="13" height="13" rx="3" fill="{colr}"/>')
-    body.append(f'<text class="mono" x="{lgx + 10 + 5 * 17 + 6}" y="{by + 28}" font-size="10" letter-spacing="2" fill="#A3ABB9">MORE</text>')
-    body.append(f'<text class="mono" x="34" y="{H - 18}" font-size="10" letter-spacing="2" fill="#A3ABB9">UPDATED {stamp()}</text>')
+    body.append(f'<text class="mono" x="{lgx + 10 + 5 * 17 + 6}" y="{by + 28}" font-size="10" letter-spacing="2" fill="#6B7280">MORE</text>')
+    body.append(f'<text class="mono" x="34" y="{H - 18}" font-size="10" letter-spacing="2" fill="#6B7280">UPDATED {stamp()}</text>')
     return frame(W, H, "BATTLE LOG", f"{d['total']} CONTRIBUTIONS · LAST 365 DAYS", "\n".join(body))
 
 
