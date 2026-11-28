@@ -181,7 +181,7 @@ def frame(W, H, title, right, body):
 
 
 def stamp():
-    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+        return dt.datetime.now(dt.timezone(dt.timedelta(hours=6))).strftime("%Y-%m-%d %H:%M BDT")
 
 
 # ----------------------------------------------------------------- card 1: service record
